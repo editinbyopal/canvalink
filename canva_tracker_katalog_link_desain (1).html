@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canva Tracker — Katalog Link Desain</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fec'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='26'%3ECD%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            accent: '#2f6fec',
+            accentHover: '#255cd1',
+            darkBg: '#1e2124',
+            darkCard: '#25282c',
+            darkBorder: '#34383e',
+            darkHover: '#2d3137',
+            lightBg: '#f3f5f9',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate { animation: fadeIn 0.18s ease-out forwards; }
+
+    @keyframes menuIn {
+      from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .menu-animate { animation: menuIn 0.14s ease-out forwards; }
+
+    @keyframes toastUp {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-animate { animation: toastUp 0.2s ease-out forwards; }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow { animation: spin 0.9s linear infinite; }
+  </style>
+</head>
+<body class="bg-lightBg text-slate-800 dark:bg-darkBg dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-darkCard/95 backdrop-blur border-b border-slate-200 dark:border-darkBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-accent flex items-center justify-center text-white font-extrabold text-sm tracking-tight shrink-0 shadow-sm">
+          CD
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold leading-tight truncate text-slate-900 dark:text-white">
+              Canva Tracker
+            </h1>
+            <span id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 bg-accent/10 text-accent dark:text-blue-300 border-accent/20">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+              <span id="syncLabel">Sync...</span>
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+            Katalog Link &amp; Status Desain
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btnSyncNow" type="button" title="Muat ulang data"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-darkBorder bg-white dark:bg-darkBg text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-darkHover transition">
+          <i id="iconRefresh" data-lucide="refresh-cw" class="w-4 h-4"></i>
+        </button>
+
+        <button id="btnThemeToggle" type="button" title="Ganti Mode Gelap / Terang"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-darkBorder bg-white dark:bg-darkBg text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-darkHover transition">
+          <i id="iconMoon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          <i id="iconSun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+
+        <button id="btnAddDesign" type="button"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-accent hover:bg-accentHover text-white shadow-sm transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Tambah</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+    <div class="flex flex-col-reverse lg:flex-row gap-5 items-start">
+
+      <!-- MAIN WORKSPACE -->
+      <div class="w-full flex-1 min-w-0 space-y-4">
+
+        <!-- TOOLBAR: SEARCH + CUSTOM DROPDOWNS + VIEW SWITCH -->
+        <section class="bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-xl p-3.5 sm:p-4 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1 min-w-0">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="searchInput" type="text" placeholder="Cari nama desain, jenis, atau catatan..."
+                class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-darkBorder bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition" />
+            </div>
+
+            <div class="inline-flex items-center rounded-lg border border-slate-200 dark:border-darkBorder bg-slate-50 dark:bg-darkBg p-0.5 self-start sm:self-auto shrink-0">
+              <button id="btnViewTable" type="button"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition">
+                <i data-lucide="table-2" class="w-3.5 h-3.5"></i>
+                <span>Tabel</span>
+              </button>
+              <button id="btnViewGrid" type="button"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                <span>Kartu</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Custom Dropdown Containers -->
+            <div id="ddFilterJenis" class="relative"></div>
+            <div id="ddFilterStatus" class="relative"></div>
+            <div id="ddFilterBulan" class="relative"></div>
+            <div id="ddSortBy" class="relative"></div>
+
+            <button id="btnResetFilter" type="button"
+              class="hidden text-xs font-medium px-2.5 py-1.5 rounded-lg text-accent hover:bg-accent/10 transition inline-flex items-center gap-1">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Reset Filter</span>
+            </button>
+
+            <span id="resultCount" class="ml-auto text-xs text-slate-500 dark:text-slate-400">
+              0 desain
+            </span>
+          </div>
+        </section>
+
+        <!-- LOADING BANNER -->
+        <div id="loadingBanner" class="hidden bg-accent/10 border border-accent/20 text-accent dark:text-blue-300 rounded-xl px-4 py-2.5 text-xs font-medium flex items-center gap-2">
+          <i data-lucide="loader-2" class="w-4 h-4 animate-spin-slow"></i>
+          <span id="loadingText">Menyinkronkan data...</span>
+        </div>
+
+        <!-- TABLE CONTAINER -->
+        <section id="tableContainer" class="bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-xl shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-[#2b2f35] border-b border-slate-200 dark:border-darkBorder text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <th class="py-3 px-4 whitespace-nowrap">Bulan</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Jenis</th>
+                  <th class="py-3 px-4">Nama Desain</th>
+                  <th class="py-3 px-4 whitespace-nowrap">Status</th>
+                  <th class="py-3 px-4">Catatan</th>
+                  <th class="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody" class="divide-y divide-slate-100 dark:divide-darkBorder text-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- GRID CONTAINER -->
+        <section id="gridContainer" class="hidden grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5"></section>
+
+        <!-- EMPTY STATE -->
+        <section id="emptyState" class="hidden bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-xl py-12 px-6 text-center shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="folder-search" class="w-6 h-6"></i>
+          </div>
+          <h3 id="emptyTitle" class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-1">Belum ada desain</h3>
+          <p id="emptyDesc" class="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto mb-4">
+            Klik tombol Tambah untuk menyimpan link desain pertamamu langsung ke spreadsheet.
+          </p>
+          <button id="btnEmptyAdd" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-accent hover:bg-accentHover text-white transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Tambah Desain</span>
+          </button>
+        </section>
+      </div>
+
+      <!-- RIGHT COMPACT STAT SIDEBAR -->
+      <aside class="w-full lg:w-[176px] shrink-0 lg:sticky lg:top-20 space-y-2.5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-2.5">
+          <div class="bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-xl p-3 shadow-sm flex items-center lg:flex-col lg:items-start gap-2.5 lg:gap-1.5">
+            <div class="w-8 h-8 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight">Total Desain</div>
+              <div id="statTotal" class="text-xl font-extrabold text-slate-900 dark:text-white leading-tight mt-0.5">0</div>
+            </div>
+          </div>
+
+          <button type="button" data-quick-status="Final"
+            class="text-left bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder hover:border-emerald-400 dark:hover:border-emerald-500/60 rounded-xl p-3 shadow-sm flex items-center lg:flex-col lg:items-start gap-2.5 lg:gap-1.5 transition">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight">Final</div>
+              <div id="statFinal" class="text-xl font-extrabold text-slate-900 dark:text-white leading-tight mt-0.5">0</div>
+            </div>
+          </button>
+
+          <button type="button" data-quick-status="Revisi"
+            class="text-left bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl p-3 shadow-sm flex items-center lg:flex-col lg:items-start gap-2.5 lg:gap-1.5 transition">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight">Revisi</div>
+              <div id="statRevisi" class="text-xl font-extrabold text-slate-900 dark:text-white leading-tight mt-0.5">0</div>
+            </div>
+          </button>
+
+          <button type="button" data-quick-status="Draft"
+            class="text-left bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder hover:border-sky-400 dark:hover:border-sky-500/60 rounded-xl p-3 shadow-sm flex items-center lg:flex-col lg:items-start gap-2.5 lg:gap-1.5 transition">
+            <div class="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+              <i data-lucide="file-edit" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight">Draft</div>
+              <div id="statDraft" class="text-xl font-extrabold text-slate-900 dark:text-white leading-tight mt-0.5">0</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="hidden lg:block bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-xl p-3 shadow-sm space-y-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-medium text-slate-500 dark:text-slate-400">Progress Final</span>
+            <span id="statPercent" class="font-bold text-accent">0%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-darkBg overflow-hidden">
+            <div id="statProgressBar" class="h-full rounded-full bg-accent transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- MODAL: ADD / EDIT DESIGN -->
+  <div id="designModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="modal-animate bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-2xl shadow-xl w-full max-w-md overflow-visible">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-darkBorder">
+        <h2 id="modalTitle" class="text-sm font-bold text-slate-900 dark:text-white">Tambah Desain</h2>
+        <button id="btnCloseModal" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="designForm" class="p-5 space-y-3.5">
+        <input id="fieldId" type="hidden" />
+        <input id="fieldRow" type="hidden" />
+
+        <!-- Bulan + Tahun Custom Dropdowns -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <span class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Bulan</span>
+            <div id="ddFieldBulan" class="relative"></div>
+          </div>
+          <div>
+            <span class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Tahun</span>
+            <div id="ddFieldTahun" class="relative"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <span class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Jenis Desain</span>
+            <div id="ddFieldJenis" class="relative"></div>
+          </div>
+          <div>
+            <span class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Status Desain</span>
+            <div id="ddFieldStatus" class="relative"></div>
+          </div>
+        </div>
+
+        <div>
+          <label for="fieldNama" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Desain / Project</label>
+          <input id="fieldNama" type="text" required placeholder="Contoh: Poster Event Kampus"
+            class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-darkBorder bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent" />
+        </div>
+
+        <div>
+          <label for="fieldLink" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Link Canva</label>
+          <input id="fieldLink" type="url" required placeholder="https://www.canva.com/design/..."
+            class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-darkBorder bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent" />
+        </div>
+
+        <div>
+          <label for="fieldCatatan" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Catatan <span class="font-normal text-slate-400">(opsional)</span></label>
+          <textarea id="fieldCatatan" rows="2" placeholder="Misal: ukuran A4, tinggal ubah tanggal, dll."
+            class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-darkBorder bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="btnCancelModal" type="button"
+            class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-darkBorder text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-darkHover transition">
+            Batal
+          </button>
+          <button id="btnSubmitDesign" type="submit"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-accent hover:bg-accentHover text-white shadow-sm transition">
+            <span>Simpan Desain</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DELETE CONFIRM -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="modal-animate bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-2xl shadow-xl w-full max-w-sm p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Hapus Desain?</h3>
+          <p id="deleteText" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Data ini akan dihapus permanen dari spreadsheet kamu.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btnCancelDelete" type="button"
+          class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-darkBorder text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-darkHover transition">
+          Batal
+        </button>
+        <button id="btnConfirmDelete" type="button"
+          class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 toast-animate px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg flex items-center gap-2">
+    <i data-lucide="check" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+    <span id="toastMsg">Tersimpan</span>
+  </div>
+
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxIVKm5tFHrRltQ8GKbqiv2kGMY1J-roURJNgK52p1kstnFeNl054RyRjlIUNou8qgF/exec';
+    const THEME_KEY = 'canva_tracker_theme_v1';
+    const VIEW_KEY = 'canva_tracker_view_v1';
+    const SORT_KEY = 'canva_tracker_sort_v1';
+
+    const MONTHS_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    const YEARS_LIST = ['2024', '2025', '2026', '2027', '2028', '2029', '2030'];
+    const PRESET_JENIS = ['Poster', 'Feed IG', 'Story IG', 'Presentasi', 'Banner', 'Thumbnail', 'Template', 'Lainnya'];
+
+    const MONTH_MAP = {
+      januari: 0, jan: 0, january: 0,
+      februari: 1, feb: 1, february: 1,
+      maret: 2, mar: 2, march: 2,
+      april: 3, apr: 3,
+      mei: 4, may: 4,
+      juni: 5, jun: 5, june: 5,
+      juli: 6, jul: 6, july: 6,
+      agustus: 7, agu: 7, agt: 7, aug: 7, august: 7,
+      september: 8, sep: 8, sept: 8,
+      oktober: 9, okt: 9, oct: 9, october: 9,
+      november: 10, nov: 10,
+      desember: 11, des: 11, dec: 11, december: 11
+    };
+
+    let items = [];
+    let currentView = 'table';
+    let deleteTargetId = null;
+    let isSyncing = false;
+    let toastTimer = null;
+
+    // Filter / Sort / Modal state
+    let stateFilterJenis = '';
+    let stateFilterStatus = '';
+    let stateFilterBulan = '';
+    let stateSortBy = 'newest';
+    let stateFieldBulan = 'Desember';
+    let stateFieldTahun = '2026';
+    let stateFieldJenis = 'Poster';
+    let stateFieldStatus = 'Draft';
+
+    const allDropdowns = [];
+
+    function loadPref(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw !== null ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function savePref(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function closeAllDropdowns(except) {
+      allDropdowns.forEach(dd => {
+        if (dd !== except) dd.close();
+      });
+    }
+
+    function createCustomDropdown(containerId, config) {
+      const container = document.getElementById(containerId);
+      const isForm = Boolean(config.formStyle);
+      let options = config.options || [];
+      let value = config.value !== undefined ? config.value : (options[0] ? options[0].value : '');
+      let isOpen = false;
+
+      const dd = {
+        getValue: () => value,
+        setValue: (v) => {
+          value = v;
+          draw();
+        },
+        setOptions: (newOpts, keepValue = true) => {
+          options = newOpts;
+          if (!keepValue || !options.some(o => o.value === value)) {
+            value = options[0] ? options[0].value : '';
+          }
+          draw();
+        },
+        close: () => {
+          if (!isOpen) return;
+          isOpen = false;
+          drawMenuVisibility();
+        }
+      };
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = isForm
+        ? 'w-full flex items-center justify-between gap-2 px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-darkBorder bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-slate-100 hover:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition'
+        : 'inline-flex items-center justify-between gap-2 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-darkBorder bg-white dark:bg-darkBg text-slate-700 dark:text-slate-200 hover:border-accent/60 hover:bg-slate-50 dark:hover:bg-darkHover focus:outline-none focus:ring-2 focus:ring-accent/40 transition whitespace-nowrap';
+
+      const menu = document.createElement('div');
+      menu.className = (isForm ? 'w-full ' : 'min-w-[165px] ') +
+        'hidden absolute left-0 top-full mt-1.5 z-40 menu-animate bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-xl shadow-xl py-1.5 max-h-60 overflow-y-auto';
+
+      function drawMenuVisibility() {
+        menu.classList.toggle('hidden', !isOpen);
+        const chev = btn.querySelector('.dd-chevron');
+        if (chev) chev.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        btn.classList.toggle('border-accent', isOpen);
+        btn.classList.toggle('ring-2', isOpen);
+        btn.classList.toggle('ring-accent/25', isOpen);
+      }
+
+      function draw() {
+        const selected = options.find(o => o.value === value) || options[0] || { value: '', label: config.placeholder || 'Pilih...' };
+        btn.innerHTML = `<span class="truncate flex items-center gap-1.5">${selected.dot ? `<span class="w-1.5 h-1.5 rounded-full ${selected.dot}"></span>` : ''}${escapeHtml(selected.label)}</span>` +
+          `<i data-lucide="chevron-down" class="dd-chevron w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-150"></i>`;
+
+        menu.innerHTML = options.map(opt => {
+          const active = opt.value === value;
+          return `<button type="button" data-val="${escapeHtml(opt.value)}"
+            class="w-full text-left px-3 py-1.5 ${isForm ? 'text-sm' : 'text-xs'} flex items-center justify-between gap-2 transition ${
+              active
+                ? 'bg-accent/10 text-accent dark:bg-accent/20 dark:text-blue-300 font-semibold'
+                : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-darkHover'
+            }">
+            <span class="truncate flex items-center gap-2">${opt.dot ? `<span class="w-1.5 h-1.5 rounded-full ${opt.dot}"></span>` : ''}${escapeHtml(opt.label)}</span>
+            ${active ? '<i data-lucide="check" class="w-3.5 h-3.5 text-accent dark:text-blue-300 shrink-0"></i>' : ''}
+          </button>`;
+        }).join('');
+
+        drawMenuVisibility();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons({ nodes: [btn, menu] });
+        }
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !isOpen;
+        closeAllDropdowns(dd);
+        isOpen = willOpen;
+        drawMenuVisibility();
+      });
+
+      menu.addEventListener('click', (e) => {
+        const optBtn = e.target.closest('button[data-val]');
+        if (!optBtn) return;
+        e.stopPropagation();
+        value = optBtn.dataset.val;
+        isOpen = false;
+        draw();
+        if (typeof config.onChange === 'function') config.onChange(value);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(btn);
+      container.appendChild(menu);
+      allDropdowns.push(dd);
+      draw();
+      return dd;
+    }
+
+    document.addEventListener('click', () => closeAllDropdowns(null));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllDropdowns(null);
+    });
+
+    // Elements
+    const elSearch = document.getElementById('searchInput');
+    const elBtnResetFilter = document.getElementById('btnResetFilter');
+    const elResultCount = document.getElementById('resultCount');
+    const elTableContainer = document.getElementById('tableContainer');
+    const elTableBody = document.getElementById('tableBody');
+    const elGridContainer = document.getElementById('gridContainer');
+    const elEmptyState = document.getElementById('emptyState');
+    const elEmptyTitle = document.getElementById('emptyTitle');
+    const elEmptyDesc = document.getElementById('emptyDesc');
+    const elBtnViewTable = document.getElementById('btnViewTable');
+    const elBtnViewGrid = document.getElementById('btnViewGrid');
+    const elLoadingBanner = document.getElementById('loadingBanner');
+    const elLoadingText = document.getElementById('loadingText');
+    const elSyncBadge = document.getElementById('syncBadge');
+    const elSyncDot = document.getElementById('syncDot');
+    const elSyncLabel = document.getElementById('syncLabel');
+    const elIconRefresh = document.getElementById('iconRefresh');
+
+    // Stats
+    const elStatTotal = document.getElementById('statTotal');
+    const elStatFinal = document.getElementById('statFinal');
+    const elStatRevisi = document.getElementById('statRevisi');
+    const elStatDraft = document.getElementById('statDraft');
+    const elStatPercent = document.getElementById('statPercent');
+    const elStatProgressBar = document.getElementById('statProgressBar');
+
+    // Modals
+    const elDesignModal = document.getElementById('designModal');
+    const elModalTitle = document.getElementById('modalTitle');
+    const elDesignForm = document.getElementById('designForm');
+    const elFieldId = document.getElementById('fieldId');
+    const elFieldRow = document.getElementById('fieldRow');
+    const elFieldNama = document.getElementById('fieldNama');
+    const elFieldLink = document.getElementById('fieldLink');
+    const elFieldCatatan = document.getElementById('fieldCatatan');
+    const elBtnSubmitDesign = document.getElementById('btnSubmitDesign');
+
+    const elDeleteModal = document.getElementById('deleteModal');
+    const elDeleteText = document.getElementById('deleteText');
+    const elToast = document.getElementById('toast');
+    const elToastMsg = document.getElementById('toastMsg');
+
+    // Initialize custom dropdown instances
+    const ddFilterJenis = createCustomDropdown('ddFilterJenis', {
+      options: [{ value: '', label: 'Semua Jenis' }],
+      value: '',
+      onChange: (v) => { stateFilterJenis = v; render(); }
+    });
+
+    const ddFilterStatus = createCustomDropdown('ddFilterStatus', {
+      options: [
+        { value: '', label: 'Semua Status' },
+        { value: 'Final', label: 'Final', dot: 'bg-emerald-500' },
+        { value: 'Revisi', label: 'Revisi', dot: 'bg-amber-500' },
+        { value: 'Draft', label: 'Draft', dot: 'bg-sky-500' }
+      ],
+      value: '',
+      onChange: (v) => { stateFilterStatus = v; render(); }
+    });
+
+    const ddFilterBulan = createCustomDropdown('ddFilterBulan', {
+      options: [{ value: '', label: 'Semua Bulan' }],
+      value: '',
+      onChange: (v) => { stateFilterBulan = v; render(); }
+    });
+
+    const ddSortBy = createCustomDropdown('ddSortBy', {
+      options: [
+        { value: 'newest', label: 'Urut: Terbaru' },
+        { value: 'oldest', label: 'Urut: Terlama' },
+        { value: 'nama', label: 'Urut: Nama (A–Z)' },
+        { value: 'jenis', label: 'Urut: Jenis (A–Z)' },
+        { value: 'status', label: 'Urut: Status' }
+      ],
+      value: 'newest',
+      onChange: (v) => {
+        stateSortBy = v;
+        savePref(SORT_KEY, v);
+        render();
+      }
+    });
+
+    const ddFieldBulan = createCustomDropdown('ddFieldBulan', {
+      formStyle: true,
+      options: MONTHS_ID.map(m => ({ value: m, label: m })),
+      value: stateFieldBulan,
+      onChange: (v) => { stateFieldBulan = v; }
+    });
+
+    const ddFieldTahun = createCustomDropdown('ddFieldTahun', {
+      formStyle: true,
+      options: YEARS_LIST.map(y => ({ value: y, label: y })),
+      value: stateFieldTahun,
+      onChange: (v) => { stateFieldTahun = v; }
+    });
+
+    const ddFieldJenis = createCustomDropdown('ddFieldJenis', {
+      formStyle: true,
+      options: PRESET_JENIS.map(j => ({ value: j, label: j })),
+      value: stateFieldJenis,
+      onChange: (v) => { stateFieldJenis = v; }
+    });
+
+    const ddFieldStatus = createCustomDropdown('ddFieldStatus', {
+      formStyle: true,
+      options: [
+        { value: 'Final', label: 'Final', dot: 'bg-emerald-500' },
+        { value: 'Revisi', label: 'Revisi', dot: 'bg-amber-500' },
+        { value: 'Draft', label: 'Draft', dot: 'bg-sky-500' }
+      ],
+      value: stateFieldStatus,
+      onChange: (v) => { stateFieldStatus = v; }
+    });
+
+    function parseBulanTimestamp(val) {
+      const raw = String(val || '').trim();
+      if (!raw) return 0;
+      if (/GMT|WIB|Indonesia|\d{4}-\d{2}-\d{2}T|\d{2}:\d{2}:\d{2}/i.test(raw)) {
+        const d = new Date(raw);
+        if (!isNaN(d.getTime())) return d.getTime();
+      }
+      const m = raw.toLowerCase().match(/([a-z]+)\s+(\d{4})/);
+      if (m && MONTH_MAP[m[1]] !== undefined) {
+        return Date.UTC(Number(m[2]), MONTH_MAP[m[1]], 1);
+      }
+      const dFallback = new Date(raw);
+      return !isNaN(dFallback.getTime()) ? dFallback.getTime() : 0;
+    }
+
+    function formatBulan(val) {
+      const raw = String(val || '').trim();
+      if (!raw) return '';
+      if (/GMT|WIB|Indonesia|\d{4}-\d{2}-\d{2}T|\d{2}:\d{2}:\d{2}/i.test(raw)) {
+        const d = new Date(raw);
+        if (!isNaN(d.getTime())) {
+          return new Intl.DateTimeFormat('id-ID', {
+            month: 'long',
+            year: 'numeric',
+            timeZone: 'Asia/Jakarta'
+          }).format(d);
+        }
+      }
+      return raw;
+    }
+
+    function splitBulanTahun(formatted) {
+      const clean = formatBulan(formatted);
+      const parts = clean.split(/\s+/);
+      const mCandidate = parts[0] || '';
+      const yCandidate = parts.find(p => /^\d{4}$/.test(p)) || '';
+      const matchedMonth = MONTHS_ID.find(m => m.toLowerCase() === mCandidate.toLowerCase()) || 'Desember';
+      const matchedYear = YEARS_LIST.includes(yCandidate) ? yCandidate : '2026';
+      return { bulan: matchedMonth, tahun: matchedYear };
+    }
+
+    function normalizeUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (!trimmed) return '#';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function showToast(msg) {
+      elToastMsg.textContent = msg;
+      elToast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        elToast.classList.add('hidden');
+      }, 2600);
+    }
+
+    function setSyncState(state, message) {
+      elSyncBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 ';
+      if (state === 'synced') {
+        elSyncBadge.className += 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20';
+        elSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+        elSyncLabel.textContent = 'Tersinkron';
+      } else if (state === 'syncing') {
+        elSyncBadge.className += 'bg-accent/10 text-accent dark:text-blue-300 border-accent/20';
+        elSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-accent animate-pulse';
+        elSyncLabel.textContent = 'Sync...';
+      } else {
+        elSyncBadge.className += 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/20';
+        elSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+        elSyncLabel.textContent = 'Offline';
+      }
+
+      isSyncing = (state === 'syncing');
+      elLoadingBanner.classList.toggle('hidden', !isSyncing);
+      if (message && isSyncing) elLoadingText.textContent = message;
+      elIconRefresh.classList.toggle('animate-spin-slow', isSyncing);
+    }
+
+    function statusBadge(status) {
+      if (status === 'Final') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Final</span>`;
+      }
+      if (status === 'Revisi') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Revisi</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>Draft</span>`;
+    }
+
+    function jenisBadge(jenis) {
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-accent/10 text-accent dark:bg-accent/15 dark:text-blue-300 whitespace-nowrap">${escapeHtml(jenis || 'Lainnya')}</span>`;
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+      savePref(THEME_KEY, theme);
+    }
+
+    function applyViewButtons() {
+      const activeClasses = ['bg-white', 'dark:bg-darkCard', 'text-accent', 'shadow-sm'];
+      const inactiveClasses = ['text-slate-500', 'dark:text-slate-400', 'hover:text-slate-700', 'dark:hover:text-slate-200'];
+
+      if (currentView === 'table') {
+        elBtnViewTable.classList.add(...activeClasses);
+        elBtnViewTable.classList.remove(...inactiveClasses);
+        elBtnViewGrid.classList.remove(...activeClasses);
+        elBtnViewGrid.classList.add(...inactiveClasses);
+      } else {
+        elBtnViewGrid.classList.add(...activeClasses);
+        elBtnViewGrid.classList.remove(...inactiveClasses);
+        elBtnViewTable.classList.remove(...activeClasses);
+        elBtnViewTable.classList.add(...inactiveClasses);
+      }
+    }
+
+    function populateFilterOptions() {
+      const jenisList = [...new Set(items.map(i => i.jenis).filter(Boolean))].sort();
+      const bulanList = [...new Set(items.map(i => i.bulan).filter(Boolean))]
+        .sort((a, b) => parseBulanTimestamp(b) - parseBulanTimestamp(a));
+
+      ddFilterJenis.setOptions([
+        { value: '', label: 'Semua Jenis' },
+        ...jenisList.map(j => ({ value: j, label: j }))
+      ]);
+
+      const mergedJenis = [...new Set([...PRESET_JENIS, ...jenisList])];
+      ddFieldJenis.setOptions(mergedJenis.map(j => ({ value: j, label: j })), true);
+      if (!jenisList.includes(stateFilterJenis)) stateFilterJenis = '';
+      ddFilterJenis.setValue(stateFilterJenis);
+
+      ddFilterBulan.setOptions([
+        { value: '', label: 'Semua Bulan' },
+        ...bulanList.map(b => ({ value: b, label: b }))
+      ]);
+      if (!bulanList.includes(stateFilterBulan)) stateFilterBulan = '';
+      ddFilterBulan.setValue(stateFilterBulan);
+
+      ddFilterStatus.setValue(stateFilterStatus);
+      ddSortBy.setValue(stateSortBy);
+    }
+
+    function updateStats() {
+      const total = items.length;
+      const countFinal = items.filter(i => i.status === 'Final').length;
+      const countRevisi = items.filter(i => i.status === 'Revisi').length;
+      const countDraft = items.filter(i => i.status === 'Draft').length;
+      const pct = total > 0 ? Math.round((countFinal / total) * 100) : 0;
+
+      elStatTotal.textContent = total;
+      elStatFinal.textContent = countFinal;
+      elStatRevisi.textContent = countRevisi;
+      elStatDraft.textContent = countDraft;
+      elStatPercent.textContent = pct + '%';
+      elStatProgressBar.style.width = pct + '%';
+    }
+
+    function getFilteredItems() {
+      const q = elSearch.value.trim().toLowerCase();
+      const filtered = items.filter(item => {
+        if (stateFilterJenis && item.jenis !== stateFilterJenis) return false;
+        if (stateFilterStatus && item.status !== stateFilterStatus) return false;
+        if (stateFilterBulan && item.bulan !== stateFilterBulan) return false;
+        if (q) {
+          const hay = `${item.nama} ${item.jenis} ${item.bulan} ${item.catatan} ${item.status}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const statusOrder = { Draft: 1, Revisi: 2, Final: 3 };
+      return filtered.sort((a, b) => {
+        const tsA = typeof a._ts === 'number' ? a._ts : parseBulanTimestamp(a.bulan);
+        const tsB = typeof b._ts === 'number' ? b._ts : parseBulanTimestamp(b.bulan);
+        const rowA = Number(a.row) || 0;
+        const rowB = Number(b.row) || 0;
+
+        if (stateSortBy === 'newest') return tsB !== tsA ? tsB - tsA : rowB - rowA;
+        if (stateSortBy === 'oldest') return tsA !== tsB ? tsA - tsB : rowA - rowB;
+        if (stateSortBy === 'nama') return String(a.nama || '').localeCompare(String(b.nama || ''), 'id');
+        if (stateSortBy === 'jenis') {
+          const cmp = String(a.jenis || '').localeCompare(String(b.jenis || ''), 'id');
+          return cmp !== 0 ? cmp : String(a.nama || '').localeCompare(String(b.nama || ''), 'id');
+        }
+        if (stateSortBy === 'status') {
+          const ordA = statusOrder[a.status] || 99;
+          const ordB = statusOrder[b.status] || 99;
+          return ordA !== ordB ? ordA - ordB : tsB - tsA;
+        }
+        return 0;
+      });
+    }
+
+    function render() {
+      populateFilterOptions();
+      updateStats();
+      applyViewButtons();
+
+      const filtered = getFilteredItems();
+      const hasFilter = Boolean(elSearch.value.trim() || stateFilterJenis || stateFilterStatus || stateFilterBulan);
+      elBtnResetFilter.classList.toggle('hidden', !hasFilter);
+      elResultCount.textContent = `${filtered.length} dari ${items.length} desain`;
+
+      if (filtered.length === 0) {
+        elTableContainer.classList.add('hidden');
+        elGridContainer.classList.add('hidden');
+        elEmptyState.classList.remove('hidden');
+        if (hasFilter) {
+          elEmptyTitle.textContent = 'Desain tidak ditemukan';
+          elEmptyDesc.textContent = 'Coba ubah kata kunci pencarian atau reset filter.';
+        } else {
+          elEmptyTitle.textContent = 'Belum ada desain';
+          elEmptyDesc.textContent = 'Klik tombol Tambah untuk menyimpan link desain pertamamu.';
+        }
+      } else {
+        elEmptyState.classList.add('hidden');
+        if (currentView === 'table') {
+          elTableContainer.classList.remove('hidden');
+          elGridContainer.classList.add('hidden');
+          elTableBody.innerHTML = filtered.map(item => `
+            <tr class="hover:bg-slate-50 dark:hover:bg-darkHover transition-colors">
+              <td class="py-3 px-4 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHtml(item.bulan)}</td>
+              <td class="py-3 px-4 whitespace-nowrap">${jenisBadge(item.jenis)}</td>
+              <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white min-w-[190px]">${escapeHtml(item.nama)}</td>
+              <td class="py-3 px-4 whitespace-nowrap">${statusBadge(item.status)}</td>
+              <td class="py-3 px-4 text-xs text-slate-500 dark:text-slate-400 max-w-[240px] truncate" title="${escapeHtml(item.catatan)}">${escapeHtml(item.catatan || '—')}</td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1">
+                  <a href="${escapeHtml(normalizeUrl(item.link))}" target="_blank" rel="noopener noreferrer" title="Buka di Canva"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-accent/10 text-accent hover:bg-accent hover:text-white transition">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Buka</span>
+                  </a>
+                  <button type="button" data-action="copy" data-id="${escapeHtml(item.id)}" title="Salin Link"
+                    class="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-darkBg hover:text-slate-800 dark:hover:text-white transition">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" title="Edit"
+                    class="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-darkBg hover:text-accent transition">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" title="Hapus"
+                    class="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-rose-500/10 hover:text-rose-500 transition">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `).join('');
+        } else {
+          elTableContainer.classList.add('hidden');
+          elGridContainer.classList.remove('hidden');
+          elGridContainer.innerHTML = filtered.map(item => `
+            <article class="bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder hover:border-accent/50 dark:hover:border-accent/60 rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3 transition">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  ${jenisBadge(item.jenis)}
+                  ${statusBadge(item.status)}
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug line-clamp-2">${escapeHtml(item.nama)}</h3>
+                  <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1 flex items-center gap-1">
+                    <i data-lucide="calendar" class="w-3 h-3"></i>
+                    ${escapeHtml(item.bulan)}
+                  </p>
+                </div>
+                ${item.catatan ? `<p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">${escapeHtml(item.catatan)}</p>` : ''}
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100 dark:border-darkBorder">
+                <a href="${escapeHtml(normalizeUrl(item.link))}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-accent hover:bg-accentHover text-white transition">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span>Buka Canva</span>
+                </a>
+                <div class="inline-flex items-center gap-0.5">
+                  <button type="button" data-action="copy" data-id="${escapeHtml(item.id)}" title="Salin Link"
+                    class="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-darkBg hover:text-slate-800 dark:hover:text-white transition">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" title="Edit"
+                    class="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-darkBg hover:text-accent transition">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" title="Hapus"
+                    class="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-rose-500/10 hover:text-rose-500 transition">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `).join('');
+        }
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function fetchFromSheet() {
+      setSyncState('syncing', 'Mengambil data terbaru...');
+      try {
+        const res = await fetch(GAS_URL + '?t=' + Date.now(), {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error('Respon tidak valid');
+        items = Array.isArray(data.items)
+          ? data.items.map(it => ({
+              ...it,
+              _ts: parseBulanTimestamp(it.bulan),
+              bulan: formatBulan(it.bulan)
+            }))
+          : [];
+        setSyncState('synced');
+        render();
+      } catch (err) {
+        setSyncState('error');
+        showToast('Gagal memuat data, coba refresh');
+      }
+    }
+
+    async function postToSheet(payload, successMsg) {
+      setSyncState('syncing', 'Menyimpan perubahan...');
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow'
+        });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error('Gagal menyimpan');
+        await fetchFromSheet();
+        showToast(successMsg);
+      } catch (err) {
+        setSyncState('error');
+        showToast('Gagal menyimpan perubahan');
+      }
+    }
+
+    function openAddModal() {
+      closeAllDropdowns(null);
+      elModalTitle.textContent = 'Tambah Desain Baru';
+      elDesignForm.reset();
+      elFieldId.value = '';
+      elFieldRow.value = '';
+      stateFieldBulan = 'Desember';
+      stateFieldTahun = '2026';
+      stateFieldJenis = 'Poster';
+      stateFieldStatus = 'Draft';
+      ddFieldBulan.setValue(stateFieldBulan);
+      ddFieldTahun.setValue(stateFieldTahun);
+      ddFieldJenis.setValue(stateFieldJenis);
+      ddFieldStatus.setValue(stateFieldStatus);
+      elDesignModal.classList.remove('hidden');
+      elFieldNama.focus();
+    }
+
+    function openEditModal(id) {
+      closeAllDropdowns(null);
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      elModalTitle.textContent = 'Edit Desain';
+      elFieldId.value = item.id;
+      elFieldRow.value = item.row || '';
+      const parsed = splitBulanTahun(item.bulan);
+      stateFieldBulan = parsed.bulan;
+      stateFieldTahun = parsed.tahun;
+      stateFieldStatus = ['Final', 'Revisi', 'Draft'].includes(item.status) ? item.status : 'Draft';
+      ddFieldBulan.setValue(stateFieldBulan);
+      ddFieldTahun.setValue(stateFieldTahun);
+      ddFieldStatus.setValue(stateFieldStatus);
+      stateFieldJenis = item.jenis || 'Lainnya';
+      const currentMerged = [...new Set([...PRESET_JENIS, ...items.map(i => i.jenis).filter(Boolean), stateFieldJenis])];
+      ddFieldJenis.setOptions(currentMerged.map(j => ({ value: j, label: j })), false);
+      ddFieldJenis.setValue(stateFieldJenis);
+      elFieldNama.value = item.nama;
+      elFieldLink.value = item.link;
+      elFieldCatatan.value = item.catatan || '';
+      elDesignModal.classList.remove('hidden');
+      elFieldNama.focus();
+    }
+
+    function closeDesignModal() {
+      closeAllDropdowns(null);
+      elDesignModal.classList.add('hidden');
+    }
+
+    function openDeleteModal(id) {
+      closeAllDropdowns(null);
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      deleteTargetId = id;
+      elDeleteText.textContent = `"${item.nama}" akan dihapus permanen dari spreadsheet kamu.`;
+      elDeleteModal.classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      deleteTargetId = null;
+      elDeleteModal.classList.add('hidden');
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(msg))
+          .catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('Gagal menyalin');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function handleRowAction(e) {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+
+      if (action === 'copy') {
+        copyText(normalizeUrl(item.link), 'Link desain disalin!');
+      } else if (action === 'edit') {
+        openEditModal(id);
+      } else if (action === 'delete') {
+        openDeleteModal(id);
+      }
+    }
+
+    // Event bindings
+    document.getElementById('btnThemeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    });
+
+    document.getElementById('btnSyncNow').addEventListener('click', fetchFromSheet);
+    document.getElementById('btnAddDesign').addEventListener('click', openAddModal);
+    document.getElementById('btnEmptyAdd').addEventListener('click', openAddModal);
+    document.getElementById('btnCloseModal').addEventListener('click', closeDesignModal);
+    document.getElementById('btnCancelModal').addEventListener('click', closeDesignModal);
+
+    document.getElementById('btnCancelDelete').addEventListener('click', closeDeleteModal);
+    document.getElementById('btnConfirmDelete').addEventListener('click', async () => {
+      if (!deleteTargetId) return;
+      const target = items.find(i => i.id === deleteTargetId);
+      closeDeleteModal();
+      if (target && target.row) {
+        await postToSheet({ action: 'delete', row: target.row }, 'Desain dihapus');
+      }
+    });
+
+    elDesignForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = elFieldId.value;
+      const rowNum = elFieldRow.value ? Number(elFieldRow.value) : null;
+      const payload = {
+        bulan: `${ddFieldBulan.getValue()} ${ddFieldTahun.getValue()}`,
+        jenis: ddFieldJenis.getValue(),
+        nama: elFieldNama.value.trim(),
+        link: normalizeUrl(elFieldLink.value.trim()),
+        status: ddFieldStatus.getValue(),
+        catatan: elFieldCatatan.value.trim()
+      };
+
+      elBtnSubmitDesign.disabled = true;
+      closeDesignModal();
+
+      if (id && rowNum) {
+        await postToSheet({ action: 'update', row: rowNum, ...payload }, 'Desain diperbarui');
+      } else {
+        await postToSheet({ action: 'add', ...payload }, 'Desain ditambahkan');
+      }
+      elBtnSubmitDesign.disabled = false;
+    });
+
+    elSearch.addEventListener('input', render);
+
+    elBtnResetFilter.addEventListener('click', () => {
+      elSearch.value = '';
+      stateFilterJenis = '';
+      stateFilterStatus = '';
+      stateFilterBulan = '';
+      render();
+    });
+
+    elBtnViewTable.addEventListener('click', () => {
+      currentView = 'table';
+      savePref(VIEW_KEY, currentView);
+      render();
+    });
+    elBtnViewGrid.addEventListener('click', () => {
+      currentView = 'grid';
+      savePref(VIEW_KEY, currentView);
+      render();
+    });
+
+    document.querySelectorAll('button[data-quick-status]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const st = btn.dataset.quickStatus;
+        stateFilterStatus = (stateFilterStatus === st) ? '' : st;
+        render();
+      });
+    });
+
+    elTableBody.addEventListener('click', handleRowAction);
+    elGridContainer.addEventListener('click', handleRowAction);
+
+    [elDesignModal, elDeleteModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeAllDropdowns(null);
+          modal.classList.add('hidden');
+        }
+      });
+    });
+
+    (function init() {
+      applyTheme(loadPref(THEME_KEY, 'light'));
+      currentView = (loadPref(VIEW_KEY, 'table') === 'grid') ? 'grid' : 'table';
+      const savedSort = loadPref(SORT_KEY, 'newest');
+      if (['newest', 'oldest', 'nama', 'jenis', 'status'].includes(savedSort)) {
+        stateSortBy = savedSort;
+      }
+      render();
+      fetchFromSheet();
+    })();
+  </script>
+</body>
+</html>
