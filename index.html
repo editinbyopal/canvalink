@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Link Desain Canva Editinbyopal</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fec'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='26'%3EEO%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fec'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Plus Jakarta Sans,Arial,sans-serif' font-weight='800' font-size='26'%3EEO%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -16,7 +16,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
             accent: '#2f6fec',
@@ -34,7 +34,9 @@
   <style>
     * { box-sizing: border-box; }
     html, body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       margin: 0;
       padding: 0;
     }
@@ -65,28 +67,41 @@
       to { transform: rotate(360deg); }
     }
     .animate-spin-slow { animation: spin 0.9s linear infinite; }
+
+    /* Garis aksen kiri konsisten di tabel & kartu (light + dark mode, kalahkan Tailwind shadow-sm) */
+    .row-draft td:first-child { box-shadow: inset 4px 0 0 #38bdf8 !important; }
+    .row-revisi td:first-child { box-shadow: inset 4px 0 0 #fbbf24 !important; }
+    .row-final td:first-child { box-shadow: inset 4px 0 0 transparent !important; }
+
+    html.dark .row-draft td:first-child { box-shadow: inset 4px 0 0 #38bdf8 !important; }
+    html.dark .row-revisi td:first-child { box-shadow: inset 4px 0 0 #f59e0b !important; }
+
+    .card-draft { box-shadow: inset 4px 0 0 #38bdf8, 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important; }
+    .card-revisi { box-shadow: inset 4px 0 0 #fbbf24, 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important; }
+    html.dark .card-draft { box-shadow: inset 4px 0 0 #38bdf8, 0 1px 2px 0 rgba(0, 0, 0, 0.25) !important; }
+    html.dark .card-revisi { box-shadow: inset 4px 0 0 #f59e0b, 0 1px 2px 0 rgba(0, 0, 0, 0.25) !important; }
   </style>
 </head>
 <body class="bg-lightBg text-slate-800 dark:bg-darkBg dark:text-slate-100 min-h-screen transition-colors duration-200">
 
   <!-- TOP HEADER -->
-  <header class="sticky top-0 z-30 bg-white/95 dark:bg-darkCard/95 backdrop-blur border-b border-slate-200 dark:border-darkBorder">
+  <header class="sticky top-0 z-30 bg-accent dark:bg-darkCard border-b border-blue-600/40 dark:border-darkBorder shadow-sm transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-lg bg-accent flex items-center justify-center text-white font-extrabold text-sm tracking-tight shrink-0 shadow-sm">
+        <div class="w-9 h-9 rounded-lg bg-white dark:bg-accent flex items-center justify-center text-accent dark:text-white font-extrabold text-sm tracking-tight shrink-0 shadow-sm transition-colors">
           EO
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-bold leading-tight truncate text-slate-900 dark:text-white">
+            <h1 class="text-sm sm:text-base font-bold leading-tight truncate text-white">
               editinbyopal
             </h1>
-            <span id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 bg-accent/10 text-accent dark:text-blue-300 border-accent/20">
-              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+            <span id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 bg-white/15 dark:bg-accent/15 text-white dark:text-blue-300 border-white/25 dark:border-accent/25">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-white dark:bg-accent animate-pulse"></span>
               <span id="syncLabel">Sync...</span>
             </span>
           </div>
-          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+          <p class="text-[11px] sm:text-xs text-blue-100 dark:text-slate-400 truncate">
             Link Desain Canva
           </p>
         </div>
@@ -94,18 +109,18 @@
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="btnSyncNow" type="button" title="Muat ulang data"
-          class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-darkBorder bg-white dark:bg-darkBg text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-darkHover transition">
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/25 dark:border-darkBorder bg-white/10 dark:bg-darkBg text-white dark:text-slate-200 hover:bg-white/20 dark:hover:bg-darkHover transition">
           <i id="iconRefresh" data-lucide="refresh-cw" class="w-4 h-4"></i>
         </button>
 
         <button id="btnThemeToggle" type="button" title="Ganti Mode Gelap / Terang"
-          class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-darkBorder bg-white dark:bg-darkBg text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-darkHover transition">
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/25 dark:border-darkBorder bg-white/10 dark:bg-darkBg text-white dark:text-slate-200 hover:bg-white/20 dark:hover:bg-darkHover transition">
           <i id="iconMoon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
           <i id="iconSun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
         </button>
 
         <button id="btnAddDesign" type="button"
-          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-accent hover:bg-accentHover text-white shadow-sm transition">
+          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-accent hover:bg-blue-50 dark:hover:bg-accentHover text-accent dark:text-white shadow-sm transition">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span>Tambah</span>
         </button>
@@ -383,6 +398,47 @@
     const YEARS_LIST = ['2022','2023','2024', '2025', '2026', '2027', '2028', '2029', '2030'];
     const PRESET_JENIS = ['Poster', 'Feed IG', 'Story IG', 'Presentasi', 'Banner', 'Thumbnail', 'Template', 'Lainnya'];
 
+    const JENIS_STYLES = {
+      'Poster':     { badge: 'bg-slate-100/80 text-slate-700 dark:bg-white/5 dark:text-slate-300 border border-slate-200/80 dark:border-darkBorder', dot: 'bg-indigo-400' },
+      'Feed IG':    { badge: 'bg-slate-100/80 text-slate-700 dark:bg-white/5 dark:text-slate-300 border border-slate-200/80 dark:border-darkBorder', dot: 'bg-pink-400' },
+      'Story IG':   { badge: 'bg-slate-100/80 text-slate-700 dark:bg-white/5 dark:text-slate-300 border border-slate-200/80 dark:border-darkBorder', dot: 'bg-purple-400' },
+      'Presentasi': { badge: 'bg-slate-100/80 text-slate-700 dark:bg-white/5 dark:text-slate-300 border border-slate-200/80 dark:border-darkBorder', dot: 'bg-teal-400' },
+      'Banner':     { badge: 'bg-slate-100/80 text-slate-700 dark:bg-white/5 dark:text-slate-300 border border-slate-200/80 dark:border-darkBorder', dot: 'bg-orange-400' },
+      'Thumbnail':  { badge: 'bg-slate-100/80 text-slate-700 dark:bg-white/5 dark:text-slate-300 border border-slate-200/80 dark:border-darkBorder', dot: 'bg-rose-400' },
+      'Template':   { badge: 'bg-slate-100/80 text-slate-700 dark:bg-white/5 dark:text-slate-300 border border-slate-200/80 dark:border-darkBorder', dot: 'bg-cyan-400' },
+      'Lainnya':    { badge: 'bg-slate-100/80 text-slate-700 dark:bg-white/5 dark:text-slate-300 border border-slate-200/80 dark:border-darkBorder', dot: 'bg-slate-400' }
+    };
+
+    function getJenisStyle(jenis) {
+      return JENIS_STYLES[jenis] || JENIS_STYLES['Lainnya'];
+    }
+
+    function normStatus(status) {
+      return String(status || '').trim().toLowerCase();
+    }
+
+    function getStatusRowClass(status) {
+      const st = normStatus(status);
+      if (st === 'draft') {
+        return 'row-draft hover:bg-slate-50 dark:hover:bg-darkHover';
+      }
+      if (st === 'revisi') {
+        return 'row-revisi hover:bg-slate-50 dark:hover:bg-darkHover';
+      }
+      return 'row-final hover:bg-slate-50 dark:hover:bg-darkHover';
+    }
+
+    function getStatusCardClass(status) {
+      const st = normStatus(status);
+      if (st === 'draft') {
+        return 'card-draft bg-white dark:bg-darkCard border-slate-200 dark:border-darkBorder hover:border-slate-300 dark:hover:border-slate-600';
+      }
+      if (st === 'revisi') {
+        return 'card-revisi bg-white dark:bg-darkCard border-slate-200 dark:border-darkBorder hover:border-slate-300 dark:hover:border-slate-600';
+      }
+      return 'bg-white dark:bg-darkCard border-slate-200 dark:border-darkBorder hover:border-accent/50 dark:hover:border-accent/60';
+    }
+
     const MONTH_MAP = {
       januari: 0, jan: 0, january: 0,
       februari: 1, feb: 1, february: 1,
@@ -646,7 +702,7 @@
 
     const ddFieldJenis = createCustomDropdown('ddFieldJenis', {
       formStyle: true,
-      options: PRESET_JENIS.map(j => ({ value: j, label: j })),
+      options: PRESET_JENIS.map(j => ({ value: j, label: j, dot: getJenisStyle(j).dot })),
       value: stateFieldJenis,
       onChange: (v) => { stateFieldJenis = v; }
     });
@@ -722,16 +778,16 @@
     function setSyncState(state, message) {
       elSyncBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 ';
       if (state === 'synced') {
-        elSyncBadge.className += 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20';
-        elSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+        elSyncBadge.className += 'bg-white/15 dark:bg-emerald-500/15 text-white dark:text-emerald-300 border-white/25 dark:border-emerald-500/25';
+        elSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-300 dark:bg-emerald-400';
         elSyncLabel.textContent = 'Tersinkron';
       } else if (state === 'syncing') {
-        elSyncBadge.className += 'bg-accent/10 text-accent dark:text-blue-300 border-accent/20';
-        elSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-accent animate-pulse';
+        elSyncBadge.className += 'bg-white/15 dark:bg-accent/15 text-white dark:text-blue-300 border-white/25 dark:border-accent/25';
+        elSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-white dark:bg-accent animate-pulse';
         elSyncLabel.textContent = 'Sync...';
       } else {
-        elSyncBadge.className += 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/20';
-        elSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+        elSyncBadge.className += 'bg-rose-500/25 dark:bg-rose-500/15 text-white dark:text-rose-300 border-rose-200/40 dark:border-rose-500/25';
+        elSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-300 dark:bg-rose-400';
         elSyncLabel.textContent = 'Offline';
       }
 
@@ -742,17 +798,20 @@
     }
 
     function statusBadge(status) {
-      if (status === 'Final') {
+      const st = normStatus(status);
+      if (st === 'final') {
         return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Final</span>`;
       }
-      if (status === 'Revisi') {
+      if (st === 'revisi') {
         return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Revisi</span>`;
       }
       return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>Draft</span>`;
     }
 
     function jenisBadge(jenis) {
-      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-accent/10 text-accent dark:bg-accent/15 dark:text-blue-300 whitespace-nowrap">${escapeHtml(jenis || 'Lainnya')}</span>`;
+      const label = jenis || 'Lainnya';
+      const st = getJenisStyle(label);
+      return `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-semibold ${st.badge} whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${escapeHtml(label)}</span>`;
     }
 
     function applyTheme(theme) {
@@ -788,11 +847,11 @@
 
       ddFilterJenis.setOptions([
         { value: '', label: 'Semua Jenis' },
-        ...jenisList.map(j => ({ value: j, label: j }))
+        ...jenisList.map(j => ({ value: j, label: j, dot: getJenisStyle(j).dot }))
       ]);
 
       const mergedJenis = [...new Set([...PRESET_JENIS, ...jenisList])];
-      ddFieldJenis.setOptions(mergedJenis.map(j => ({ value: j, label: j })), true);
+      ddFieldJenis.setOptions(mergedJenis.map(j => ({ value: j, label: j, dot: getJenisStyle(j).dot })), true);
       if (!jenisList.includes(stateFilterJenis)) stateFilterJenis = '';
       ddFilterJenis.setValue(stateFilterJenis);
 
@@ -885,7 +944,7 @@
           elTableContainer.classList.remove('hidden');
           elGridContainer.classList.add('hidden');
           elTableBody.innerHTML = filtered.map(item => `
-            <tr class="hover:bg-slate-50 dark:hover:bg-darkHover transition-colors">
+            <tr class="${getStatusRowClass(item.status)} transition-colors">
               <td class="py-3 px-4 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHtml(item.bulan)}</td>
               <td class="py-3 px-4 whitespace-nowrap">${jenisBadge(item.jenis)}</td>
               <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white min-w-[190px]">${escapeHtml(item.nama)}</td>
@@ -918,7 +977,7 @@
           elTableContainer.classList.add('hidden');
           elGridContainer.classList.remove('hidden');
           elGridContainer.innerHTML = filtered.map(item => `
-            <article class="bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder hover:border-accent/50 dark:hover:border-accent/60 rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3 transition">
+            <article class="${getStatusCardClass(item.status)} border rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3 transition">
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   ${jenisBadge(item.jenis)}
@@ -1041,7 +1100,7 @@
       ddFieldStatus.setValue(stateFieldStatus);
       stateFieldJenis = item.jenis || 'Lainnya';
       const currentMerged = [...new Set([...PRESET_JENIS, ...items.map(i => i.jenis).filter(Boolean), stateFieldJenis])];
-      ddFieldJenis.setOptions(currentMerged.map(j => ({ value: j, label: j })), false);
+      ddFieldJenis.setOptions(currentMerged.map(j => ({ value: j, label: j, dot: getJenisStyle(j).dot })), false);
       ddFieldJenis.setValue(stateFieldJenis);
       elFieldNama.value = item.nama;
       elFieldLink.value = item.link;
